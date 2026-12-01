@@ -2,16 +2,13 @@
 #include <vector>
 #include <string>
 #include <iomanip>
-
 using namespace std;
 
-// stores course code and enrolled student IDs
 struct Course {
     string code;
     vector<string> students;
 };
 
-// check if two courses share any common student
 bool hasConflict(Course a, Course b) {
     for (int i = 0; i < a.students.size(); i++) {
         for (int j = 0; j < b.students.size(); j++) {
@@ -23,11 +20,9 @@ bool hasConflict(Course a, Course b) {
     return false;
 }
 
-// build adjacency list graph where edge means student clash
 vector<vector<int>> buildGraph(vector<Course> courses) {
     int n = courses.size();
     vector<vector<int>> graph(n);
-
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {
             if (hasConflict(courses[i], courses[j])) {
@@ -39,7 +34,6 @@ vector<vector<int>> buildGraph(vector<Course> courses) {
     return graph;
 }
 
-// basic greedy coloring to assign clash-free exam slots
 int basicGreedy(int n, vector<vector<int>> graph, vector<int>& slot) {
     slot.assign(n, -1);
     slot[0] = 0;
@@ -47,8 +41,6 @@ int basicGreedy(int n, vector<vector<int>> graph, vector<int>& slot) {
 
     for (int i = 1; i < n; i++) {
         vector<bool> used(n, false);
-
-        // mark slots already used by conflicting courses
         for (int j = 0; j < graph[i].size(); j++) {
             int neighbor = graph[i][j];
             if (slot[neighbor] != -1) {
@@ -56,22 +48,18 @@ int basicGreedy(int n, vector<vector<int>> graph, vector<int>& slot) {
             }
         }
 
-        // pick the smallest available slot
         int color = 0;
         while (used[color] == true) {
             color++;
         }
-
         slot[i] = color;
         if (color > maxSlot) {
             maxSlot = color;
         }
     }
-
     return maxSlot + 1;
 }
 
-// returns date and time shift text for each slot number
 string getShiftText(int slotIndex) {
     int day = (slotIndex / 2) + 1;
     if (slotIndex % 2 == 0) {
@@ -81,14 +69,12 @@ string getShiftText(int slotIndex) {
     }
 }
 
-// prints courses, conflicts, and the final routine table
 void showRoutine(vector<Course> courses) {
     int n = courses.size();
     vector<vector<int>> graph = buildGraph(courses);
     vector<int> slot;
     int totalSlots = basicGreedy(n, graph, slot);
 
-    // step 1: show loaded courses and clashes
     cout << "\n===================================================================================================\n";
     cout << "  STEP 1: REGISTERED COURSES & DETECTED CONFLICTS\n";
     cout << "===================================================================================================\n";
@@ -102,7 +88,6 @@ void showRoutine(vector<Course> courses) {
         cout << left << setw(28) << stList << " | Clashes with " << graph[i].size() << " course(s)\n";
     }
 
-    // step 2: print final routine in a clean 4-column table
     cout << "\n+---------------------------------------------------------------------------------------------------+\n";
     cout << "|  STEP 2: FINAL CLASH-FREE EXAM ROUTINE  (Total Slots Needed: " << left << setw(37) << (to_string(totalSlots) + ")") << "|\n";
     cout << "+-----------+------------------------------+--------------------------+-----------------------------+\n";
@@ -115,7 +100,6 @@ void showRoutine(vector<Course> courses) {
         string courseText = "";
         vector<string> slotStudents;
 
-        // collect all courses and students assigned to slot s
         for (int i = 0; i < n; i++) {
             if (slot[i] == s) {
                 if (!courseText.empty()) courseText += ", ";
@@ -143,7 +127,6 @@ void showRoutine(vector<Course> courses) {
             studentText += slotStudents[k];
         }
 
-        // keep text inside column width so box borders stay aligned
         if (courseText.size() > 24) courseText = courseText.substr(0, 21) + "...";
         if (studentText.size() > 27) studentText = studentText.substr(0, 24) + "...";
 
@@ -152,11 +135,9 @@ void showRoutine(vector<Course> courses) {
              << " | " << left << setw(24) << courseText
              << " | " << left << setw(27) << studentText << " |\n";
     }
-
     cout << "+-----------+------------------------------+--------------------------+-----------------------------+\n";
 }
 
-// ready-made 6 courses dataset for instant demo
 vector<Course> loadSampleData() {
     vector<Course> courses = {
         {"CSE231", {"101", "102", "103", "104", "105"}},
@@ -169,21 +150,17 @@ vector<Course> loadSampleData() {
     return courses;
 }
 
-// takes 5 to 10 courses manually from user
 vector<Course> inputCourses() {
     int n;
     cout << "\nHow many courses? (5 to 10): ";
     cin >> n;
-
     vector<Course> courses(n);
     for (int i = 0; i < n; i++) {
         cout << "\nCourse " << (i + 1) << " Code (e.g. CSE231): ";
         cin >> courses[i].code;
-
         int m;
         cout << "How many students in " << courses[i].code << "?: ";
         cin >> m;
-
         courses[i].students.resize(m);
         cout << "Enter " << m << " Student IDs (e.g. 101 102): ";
         for (int j = 0; j < m; j++) {
