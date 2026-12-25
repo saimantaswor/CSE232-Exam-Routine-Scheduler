@@ -12,11 +12,12 @@ A C++ console application (Track B: Applied Problem Solving) that models univers
 *(V = number of courses, E = number of conflict pairs)*
 
 ## Project Structure
-- `src/` — C++ source/header files and `plot_results.py`
-- `data/` — `sample_courses.txt` input dataset
-- `results/` — generated experiment CSVs and PNG plots
-- `report.pdf` — final project report
-- `slides.pdf` — presentation slides
+* `src/` — C++ source and header files (`main.cpp`, `Graph`, `Scheduler`, `Benchmark`, `UI`, `PlotResults`)
+* `data/` — `sample_courses.txt` input dataset
+* `results/` — generated experiment CSVs and plots
+* `proposal.pdf` — project proposal
+* `report.pdf` — final project report
+* `slides.pdf` — presentation slides
 
 ## Build & Run
 Run from the **project root folder**:
