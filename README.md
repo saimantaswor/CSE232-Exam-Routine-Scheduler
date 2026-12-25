@@ -1,5 +1,5 @@
 # University Exam Routine & Conflict Scheduler (CSE 232)
-#Team Ma-Sha
+# Team Ma-Sha
 ID:20254103210
 ID:20254103219
 
