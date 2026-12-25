@@ -24,21 +24,20 @@ A pure C++ console application (CSE 232 Fall 2026 — Track B: Applied Problem S
 ## Project Structure
 ```text
 ├── src/
-│   ├── Course.h            # Course struct definition
-│   ├── Graph.h / .cpp      # Conflict detection, graph builder, validity checker
-│   ├── Scheduler.h / .cpp  # Basic Greedy, Welsh-Powell, Exact Backtracking
-│   ├── Benchmark.h / .cpp  # Reproducible experiment runner & CSV export
-│   ├── PlotResults.h / .cpp# Pure C++ SVG plot generator
-│   ├── UI.h / .cpp         # Routine display, file loader, manual input
-│   └── main.cpp            # Interactive menu
+│   ├── Course.h                 # Course struct definition
+│   ├── Graph.h / .cpp           # Conflict detection, graph builder, validity checker
+│   ├── Scheduler.h / .cpp       # Basic Greedy, Welsh Powell, Exact Backtracking
+│   ├── Benchmark.h / .cpp       # Reproducible experiment runner & CSV export
+│   ├── PlotResults.h / .cpp     # Pure C++ SVG plot generator
+│   ├── UI.h / .cpp              # Routine display, file loader, manual input
+│   └── main.cpp                 # Interactive menu
 ├── data/
-│   └── sample_courses.txt  # Sample input dataset
-├── results/                # Generated CSV tables and SVG plots
-├── report.pdf              # Final project report
-├── slides.pdf              # Presentation slides
+│   └── sample_courses.txt       # Sample input dataset
+├── results/                     # Generated CSV tables and SVG plots
+├── algo_project_proposal (1).pdf # Project proposal
+├── final_report.pdf             # Final project report
+├── slides.pdf                   # Presentation slides
 └── README.md
-```
-
 ## Build & Run
 Run these commands from the **project root folder** (so the relative paths `data/` and `results/` resolve properly):
 
