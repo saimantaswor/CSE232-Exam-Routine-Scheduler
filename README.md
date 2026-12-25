@@ -1,4 +1,7 @@
 # University Exam Routine & Conflict Scheduler (CSE 232)
+#Team Ma-Sha
+ID:20254103210
+ID:20254103219
 
 A pure C++ console application (CSE 232 Fall 2026 — Track B: Applied Problem Solving) that models university exam scheduling as **Graph Coloring** and evaluates three algorithms with zero external dependencies.
 
